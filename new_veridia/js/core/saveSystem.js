@@ -1,2 +1,3 @@
-const KEY='newVeridia.save.v1';
-export const SaveSystem={save(state){const payload={version:1,savedAt:new Date().toISOString(),state:JSON.parse(JSON.stringify(state))};localStorage.setItem(KEY,JSON.stringify(payload));return payload},load(){try{const d=JSON.parse(localStorage.getItem(KEY));return d?.version===1?d.state:null}catch{return null}},exists(){return !!localStorage.getItem(KEY)}};
+const KEY='newVeridia.save.v2',OLD='newVeridia.save.v1';
+function migrate(s){return {...s,version:2,inventory:s.inventory||{player:[],backpack:[],trunk:[],stash:[]},combat:s.combat||{health:s.player?.health??100,armor:35},mission:s.mission||{warehouse:false},player:{...s.player,health:s.player?.health??100}}}
+export const SaveSystem={save(state){const payload={version:2,savedAt:new Date().toISOString(),state:JSON.parse(JSON.stringify(state))};localStorage.setItem(KEY,JSON.stringify(payload));return payload},load(){try{let raw=localStorage.getItem(KEY);if(!raw)raw=localStorage.getItem(OLD);const d=JSON.parse(raw);if(d?.version===1||d?.version===2)return migrate(d.state);return null}catch{return null}},exists(){return !!(localStorage.getItem(KEY)||localStorage.getItem(OLD))}};
