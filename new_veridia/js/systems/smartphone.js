@@ -1,0 +1,1 @@
+export class Smartphone {constructor(bus){this.bus=bus;this.active=false;this.track=false}toggle(){this.active=!this.active;return this.active}action(id){this.bus.emit('phone:action',id);if(id==='rastrear')this.track=true}}
