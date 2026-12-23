@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111816">
+  <title>New Veridia: La Deuda</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%23c98f3c'/><path d='M3 13V3h2l4 6V3h3v10h-2L6 7v6z' fill='%23111816'/></svg>">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body class="con-menu">
+  <canvas id="juego" aria-label="Vista del juego"></canvas>
+  <p id="carga" role="status">Cargando San Marcos… Necesita internet.</p>
+
+  <section id="hud" hidden>
+    <div class="cabecera">
+      <strong id="lugar"></strong>
+      <span><b id="hora"></b> <span id="dia"></span></span>
+      <span id="tiempo"></span>
+      <span id="calzada" class="alerta"></span>
+    </div>
+    <div id="mapa"><canvas id="minimapa" width="184" height="184" aria-label="Mapa local"></canvas><i>N</i></div>
+    <div id="vehiculo" hidden>
+      <p><b id="velocidad">0</b> km/h</p>
+      <span id="vehiculo-nombre"></span>
+      <label>Combustible <span id="combustible-texto"></span><progress id="combustible" max="100"></progress></label>
+      <label>Estado <span id="estado-texto"></span><progress id="estado" max="100"></progress></label>
+    </div>
+    <p id="aviso" role="status" hidden></p>
+    <p id="subtitulo" hidden><b id="subtitulo-quien"></b> <span id="subtitulo-texto"></span></p>
+    <p id="indicacion" hidden><kbd id="indicacion-tecla"></kbd> <span id="indicacion-texto"></span></p>
+  </section>
+
+  <main>
+    <section id="menu" class="pantalla" hidden>
+      <h1>New Veridia<small>La Deuda</small></h1>
+      <p class="lema">Una ciudad construida sobre una deuda. Una familia que decide quién la cobra.</p>
+      <button type="button" class="principal" data-accion="nueva">Nueva partida</button>
+      <button type="button" data-accion="cargar" disabled>Cargar partida</button>
+      <button type="button" data-abrir="ajustes">Ajustes</button>
+      <button type="button" data-abrir="controles">Controles</button>
+    </section>
+
+    <section id="pausa" class="pantalla" hidden>
+      <h2>Pausa</h2>
+      <button type="button" class="principal" data-accion="continuar">Seguir jugando</button>
+      <button type="button" data-accion="guardar">Guardar partida</button>
+      <button type="button" data-accion="cargar">Cargar partida</button>
+      <button type="button" data-abrir="ajustes">Ajustes</button>
+      <button type="button" data-abrir="controles">Controles</button>
+      <button type="button" data-accion="salir">Salir al menú</button>
+      <p id="pausa-mensaje" role="status"></p>
+    </section>
+
+    <section id="ajustes" class="pantalla" hidden>
+      <h2>Ajustes</h2>
+      <div id="lista-ajustes"></div>
+      <button type="button" class="principal" data-volver>Volver</button>
+    </section>
+
+    <section id="controles" class="pantalla" hidden>
+      <h2>Controles</h2>
+      <p>Elige una acción y pulsa la tecla nueva. Escape siempre pausa.</p>
+      <div id="lista-teclas"></div>
+      <button type="button" id="restaurar">Restaurar teclas</button>
+      <button type="button" class="principal" data-volver>Volver</button>
+    </section>
+  </main>
+  <noscript>New Veridia necesita JavaScript.</noscript>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
