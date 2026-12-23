@@ -1,1 +1,0 @@
-export class TimeManager{constructor(state,el){this.state=state;this.el=el;this.elapsed=0}update(dt){this.elapsed+=dt*3;this.state.time=(this.state.time+dt*3)%1440;if(this.el){const h=Math.floor(this.state.time/60),m=Math.floor(this.state.time%60);this.el.textContent=`${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}`}}}

@@ -1,1 +1,0 @@
-export const VEHICLES=[{name:'Sedán Dólar',x:-13,z:4,color:0x9c553e,yaw:0},{name:'Furgón de reparto',x:23,z:13,color:0x69766b,yaw:Math.PI/2},{name:'Compacto Marea',x:44,z:-27,color:0x526982,yaw:Math.PI}];

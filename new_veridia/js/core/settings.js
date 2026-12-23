@@ -1,1 +1,0 @@
-export const DIFFICULTIES={Facil:{label:'Fácil',fuel:0.65,damage:0.55,steering:1.08},Normal:{label:'Normal',fuel:1,damage:1,steering:1},Dificil:{label:'Difícil',fuel:1.35,damage:1.45,steering:.92}};export const getDifficulty=(key)=>DIFFICULTIES[key]||DIFFICULTIES.Normal;

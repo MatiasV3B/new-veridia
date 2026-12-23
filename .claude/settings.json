@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 -m http.server 8000)",
+      "Bash(git status)",
+      "Bash(git status --short)",
+      "Bash(git diff)",
+      "Bash(git diff --check)",
+      "Bash(git add *)",
+      "Bash(git commit -m *)",
+      "Bash(node --check *)",
+      "Bash(npm test)"
+    ],
+    "deny": [
+      "Bash(git push --force*)",
+      "Bash(git push*)"
+    ]
+  }
+}
